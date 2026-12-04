@@ -2,9 +2,6 @@ import java.util.*;
 
 public class Main {
 
-    static int[][] map;
-    static boolean[][] visit;
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -13,26 +10,27 @@ public class Main {
         int c = sc.nextInt();
         int d = sc.nextInt();
 
-        map = new int[a+1][b+1];
-        visit = new boolean[a+1][b+1];
-
+        // 해싱 100001L * x + y 하나의 값이 좌표, 이 칸에 몇번째에 도달했는가는 value
+        Map<Long, Integer> map = new HashMap<>();
         Deque<int[]> q = new ArrayDeque<>();
         q.add(new int[]{0, 0});
-        visit[0][0] = true;
+        map.put(0L, 0);
 
         while(!q.isEmpty()) {
             int[] p = q.remove();
             int cx = p[0];
             int cy = p[1];
+            int dist = map.get(convert(cx, cy));
 
             if (cx == c && cy == d) {
-                System.out.println(map[cx][cy]);
+                System.out.println(dist);
                 return;
             }
 
             for (int i = 0; i < 6; i++) {
                 int nx = cx;
                 int ny = cy;
+
                 switch (i) {
                     case 0: nx = a; break; // F(X)
                     case 1: ny = b; break; // F(Y)
@@ -50,12 +48,16 @@ public class Main {
                         break;
                 }
 
-                if (visit[nx][ny]) continue;
-                visit[nx][ny] = true;
-                map[nx][ny] = map[cx][cy] + 1;
+                long comp = convert(nx, ny);
+                if (map.containsKey(comp)) continue;
+                map.put(comp, dist + 1);
                 q.add(new int[]{nx, ny});
             }
         }
         System.out.println(-1);
+    }
+
+    static long convert(int x, int y) {
+        return 100001L * x + y;
     }
 }
