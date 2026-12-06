@@ -44,18 +44,10 @@ public class Main {
                 int nr = p.r + dr[i];
                 int nc = p.c + dc[i];
                 if (nr < 0 || nc < 0 || nr >= N || nc >= M) continue;
-
-                if (map[nr][nc] == 1) {
-                    if (p.b < K) {
-                        if (visit[nr][nc][p.b+1]) continue;
-                        q.add(new Point(nr, nc, p.b+1, p.d+1));
-                        visit[nr][nc][p.b+1] = true;
-                    }
-                } else {
-                    if (visit[nr][nc][p.b]) continue;
-                    q.add(new Point(nr, nc, p.b, p.d+1));
-                    visit[nr][nc][p.b] = true;
-                }
+                int nb = p.b + map[nr][nc]; // 벽이면 +1, 아니면 +0
+                if (nb > K || visit[nr][nc][nb]) continue;
+                q.add(new Point(nr, nc, nb, p.d+1));
+                visit[nr][nc][nb] = true;
             }
         }
         System.out.println(-1);
