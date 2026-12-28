@@ -1,29 +1,27 @@
 import java.util.*;
+import java.util.stream.IntStream;
 
 public class Main {
-    static List<String> original = new ArrayList<>();
-    static List<String> increase, decrease;
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         int N = sc.nextInt();
+        List<String> original = new ArrayList<>();
         for (int i = 0; i < N; i++) {
             original.add(sc.next());
         }
-        increase = new ArrayList<>(original);
-        decrease = new ArrayList<>(original);
 
-        increase.sort(Comparator.naturalOrder());
-        decrease.sort(Comparator.reverseOrder());
+        boolean isInc = IntStream.range(0, N - 1)
+            .allMatch(i -> original.get(i).compareTo(original.get(i + 1)) < 0);
 
-        String s;
-        if (original.equals(increase)) {
+        boolean isDec = IntStream.range(0, N - 1)
+            .allMatch(i -> original.get(i).compareTo(original.get(i + 1)) > 0);
+
+        String s = "NEITHER";
+        if (isInc) {
             s = "INCREASING";
-        } else if (original.equals(decrease)) {
+        } else if (isDec) {
             s = "DECREASING";
-        } else {
-            s = "NEITHER";
         }
         System.out.println(s);
     }
