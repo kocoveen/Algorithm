@@ -1,6 +1,5 @@
+import java.io.*;
 import java.util.*;
-
-// https://acmicpc.net/problem/10800
 
 public class Main {
 
@@ -22,13 +21,15 @@ public class Main {
         }
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int N = sc.nextInt();
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int N = Integer.parseInt(br.readLine());
+
         balls = new Ball[N];
         for (int i = 0; i < N; i++) {
-            int color = sc.nextInt();
-            int size = sc.nextInt();
+            String[] tokens = br.readLine().split(" ");
+            int color = Integer.parseInt(tokens[0]);
+            int size = Integer.parseInt(tokens[1]);
             balls[i] = new Ball(i, color, size);
         }
 
