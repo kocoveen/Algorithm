@@ -1,5 +1,7 @@
 import java.util.*;
 
+// https://acmicpc.net/problem/10800
+
 public class Main {
 
     static Ball[] balls;
@@ -49,8 +51,10 @@ public class Main {
             result[ball.index] = totalSum - colorSum[ball.color];
         }
 
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < N; i++) {
-            System.out.println(result[i]);
+            sb.append(result[i]).append('\n');
         }
+        System.out.println(sb);
     }
 }
